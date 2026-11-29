@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'Astoria-Blips'
 author 'Masiro'
-version '2.0.0'
+version '2.0.1'
 description 'Shop status blips and in-world shop management UI for Astoria'
 
 ui_page 'web/index.html'
