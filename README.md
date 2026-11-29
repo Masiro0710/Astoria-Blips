@@ -1,537 +1,135 @@
-# Astoria-Blips
+# Astoria-Blips v2.0.0
 
-A simple and lightweight shop status blip system for FiveM.
+A lightweight shop status blip and in-world shop management system for FiveM.
 
-✅ QBCore (Supported & Tested)
-✅ Qbox (Supported & Tested)
-⚠️ ESX Legacy (Support included, but not tested)
+## Features
 
----
+- QBCore, Qbox compatibility mode, and ESX Legacy bridge.
+- Automatic framework and notification detection.
+- Configurable open and preparing blips for each job.
+- `/shopmenu` opens a unified NUI management panel.
+- Shop status is controlled by a visual toggle.
+- Birdy account ID and opening/closing post text are editable in the NUI.
+- Opening and closing post text supports line breaks.
+- `/setshopmenu` places one persistent interaction point at the command user's current position.
+- Players with a registered, on-duty shop job can press E within `Config.ShopMenu.Radius` to open the same NUI.
+- Manual closing is not blocked by other employees being on duty.
+- Optional automatic closing when the last on-duty employee leaves or goes off duty.
+- Birdy failures do not prevent shop state changes.
+- Legacy `/openshop`, `/closeshop`, `/shopbirdy`, `/openmessage`, and `/closemessage` commands are replaced by the NUI workflow except `/openshop` and `/closeshop`, which remain available.
 
-# Author
+## Requirements
 
-**Masiro**
+- FiveM server
+- oxmysql
+- One supported framework: qb-core, qbx_core with qb-core compatibility export, or es_extended
+- lb-phone for Birdy posting (optional)
 
----
+## Installation
 
-# Features
-
-* Supports QBCore
-* Supports Qbox
-* Supports ESX Legacy
-* Auto Detect Framework
-* Auto Detect Notify
-* Multi-language Support
-* Configurable Shop Blips
-* Open / Close Shop Commands
-* On Duty-based Shop Management
-* Automatic Shop Status Reset When No Employees Are On Duty
-* Automatic Shop Reset After Server Restart
-* Shop Status Synchronization for All Players
-
----
-
-# Installation
-
-1. Place the resource inside your `resources` folder.
-2. Ensure the resource in your `server.cfg`.
-
-```cfg
-ensure Astoria-Blips
-```
-
+1. Place the `Astoria-Blips` folder in your resources directory.
+2. Import `sql/install.sql` into your database. The resource also creates the tables automatically.
 3. Configure `config.lua`.
+4. Add `ensure Astoria-Blips` after your framework and oxmysql in `server.cfg`.
+5. Grant the permission for `/setshopmenu` to the desired staff group.
 
----
-
-# Configuration
-
-## Framework
-
-```lua
-Config.Framework = 'auto_detect'
-```
-
-Available values:
-
-```text
-auto_detect
-qbcore
-qbox
-esx
-```
-
----
-
-## Notify
-
-```lua
-Config.Notify = 'auto_detect'
-```
-
-Available values:
-
-```text
-auto_detect
-qbcore
-ox_lib
-esx
-okokNotify
-```
-
----
-
-## Locale
-
-```lua
-Config.Locale = 'en'
-```
-
-Available Locales:
-
-```text
-en
-ja
-```
-
----
-
-## Debug
-
-```lua
-Config.Debug = false
-```
-
----
-
-# Shop Configuration
-
-Example:
-
-```lua
-Config.Shops = {
-
-    ['uwu'] = {
-
-        label = 'UwU Cafe',
-
-        openBlip = {
-
-            sprite = 489,
-            color = 61,
-            scale = 1.0,
-            coords = vector3(...)
-        },
-
-        closedBlip = {
-
-            sprite = 489,
-            color = 72,
-            scale = 1.0,
-            coords = vector3(...)
-        }
-    }
-
-}
-```
-
-| Setting | Description    |
-| ------- | -------------- |
-| label   | Shop Name      |
-| sprite  | Blip Sprite ID |
-| color   | Blip Color ID  |
-| scale   | Blip Scale     |
-| coords  | Shop Location  |
-
-The shop name is automatically displayed with its current status.
-
-```text
-UwU Cafe（Open）
-UwU Cafe（Closed）
-```
-
----
-
-# Shop Status
-
-Each shop has two states:
-
-* **Open**
-* **Preparing**
-
-When a player uses `/openshop`, the shop is set to **Open**.
-
-When a player uses `/closeshop`, the shop is set to **Preparing**.
-
-If the number of On Duty employees for an open shop reaches zero, the shop is automatically changed to **Preparing**.
-
-For example:
-
-```text
-UwU Cafe
-
-Employee A - On Duty
-Employee B - On Duty
-
-Status: Open
-```
-
-If Employee A leaves Duty:
-
-```text
-Employee B - On Duty
-
-Status: Open
-```
-
-If Employee B also leaves Duty:
-
-```text
-No employees on Duty
-
-Status: Preparing
-```
-
-Changing jobs, going off duty, or leaving the server will therefore prevent a shop from remaining open when nobody is available.
-
-Simply going On Duty does not automatically open the shop. A player must use `/openshop` to start the shop.
-
----
-
-# Commands
-
-| Command      | Description           |
-| ------------ | --------------------- |
-| `/openshop`  | Set shop to Open      |
-| `/closeshop` | Set shop to Preparing |
-
-Only players currently **On Duty** can use these commands.
-
-Players can only change the shop associated with their current job.
-
-For example, a player with the `uwu` job can control the `uwu` shop, but cannot change another job's shop.
-
-### ESX
-
-ESX Legacy does not have a native Duty system, therefore all jobs are treated as On Duty.
-
----
-
-# Shop Synchronization
-
-Shop statuses are synchronized between all players.
-
-When a shop is opened or changed to Preparing, the corresponding blip is updated for all players.
-
-All shops start in the **Preparing** state after a server restart.
-
----
-
-# Links
-
-## FiveM Blip IDs
-
-See the official FiveM Blip documentation for available Blip Sprite IDs.
-
-## Blip Colors
-
-See the RageMP Blip color reference for available Blip Color IDs.
-
----
-
-# License
-
-Free to use and modify.
-
-Redistribution is not permitted.
-
-Selling, reselling, sublicensing, or commercially distributing this resource is not permitted.
-
-You may modify this resource for use on your own server.
-
-Do not redistribute this resource, modified or unmodified, while claiming it as your own work.
-
-Credit is appreciated but not required.
-
-Copyright:
-
-**Masiro Ozaki (尾崎ましろ)**
-**Secondary Copyright Holder: AstoriaCity**
-
-For the full license terms, please refer to the included `LICENSE` file.
-
----
-
-# Astoria-Blips
-
-FiveM向けのシンプルで軽量な店舗ステータスBlipシステムです。
-
-✅ QBCore（対応・動作確認済み）
-✅ Qbox（対応・動作確認済み）
-⚠️ ESX Legacy（対応していますが、動作確認は行っていません）
-
----
-
-# 作者
-
-**尾崎ましろ（Masiro Ozaki）**
-
----
-
-# 機能
-
-* QBCore対応
-* Qbox対応
-* ESX Legacy対応
-* Framework自動検出
-* Notify自動検出
-* 多言語対応
-* Blip設定可能
-* 営業開始・準備中切替
-* Dutyに基づいた店舗管理
-* OnDuty人数が0人になった場合の自動準備中切替
-* サーバー再起動時に全店舗を準備中へリセット
-* 全プレイヤーへの店舗ステータス同期
-
----
-
-# 導入方法
-
-1. `resources` フォルダへ配置
-2. `server.cfg` へ追加
+Example ACE permission:
 
 ```cfg
-ensure Astoria-Blips
+add_ace group.admin astoria.shopmenu.set allow
 ```
 
-3. `config.lua` を設定
+For QBCore, `Config.ShopMenu.AllowQBCoreAdmin = true` also permits admin/god users.
 
----
+## Configuration
 
-# 設定
-
-## Framework
+### Framework and notifications
 
 ```lua
 Config.Framework = 'auto_detect'
-```
-
-設定可能:
-
-```text
-auto_detect
-qbcore
-qbox
-esx
-```
-
----
-
-## Notify
-
-```lua
 Config.Notify = 'auto_detect'
-```
-
-設定可能:
-
-```text
-auto_detect
-qbcore
-ox_lib
-esx
-okokNotify
-```
-
----
-
-## Locale
-
-```lua
 Config.Locale = 'ja'
 ```
 
-対応言語:
-
-```text
-ja
-en
-```
-
----
-
-## Debug
+### Shop menu interaction
 
 ```lua
-Config.Debug = false
-```
-
----
-
-# 店舗設定
-
-例:
-
-```lua
-Config.Shops = {
-
-    ['uwu'] = {
-
-        label = '猫カフェ',
-
-        openBlip = {
-
-            sprite = 489,
-            color = 61,
-            scale = 1.0,
-            coords = vector3(...)
-        },
-
-        closedBlip = {
-
-            sprite = 489,
-            color = 72,
-            scale = 1.0,
-            coords = vector3(...)
-        }
-    }
-
+Config.ShopMenu = {
+    Radius = 2.0,
+    DrawMarker = true,
+    MarkerDistance = 15.0,
+    MarkerType = 2,
+    MarkerScale = vector3(0.22, 0.22, 0.22),
+    MarkerColor = { r = 80, g = 190, b = 140, a = 180 },
+    Control = 38,
+    SetCommandAce = 'astoria.shopmenu.set',
+    AllowQBCoreAdmin = true,
+    AllowConsole = true
 }
 ```
 
-| 項目     | 説明      |
-| ------ | ------- |
-| label  | 店舗名     |
-| sprite | Blip番号  |
-| color  | Blip色番号 |
-| scale  | Blipサイズ |
-| coords | 座標      |
+`/setshopmenu` stores one shared location in the database. Running the command again replaces the previous location.
 
-店舗名には現在の状態が自動的に表示されます。
+### Shop blips
 
-```text
-猫カフェ（営業中）
-猫カフェ（準備中）
+Add or edit entries in `Config.Shops`. The key must match the framework job name.
+
+```lua
+Config.Shops = {
+    ['uwu'] = {
+        label = 'Cat Cafe',
+        openBlip = {
+            sprite = 954,
+            color = 61,
+            scale = 1.0,
+            coords = vector3(-581.05, -1070.06, 22.33)
+        },
+        closedBlip = {
+            sprite = 954,
+            color = 72,
+            scale = 1.0,
+            coords = vector3(-581.05, -1070.06, 22.33)
+        }
+    }
+}
 ```
 
----
+### Automatic closing
 
-# 店舗ステータス
-
-店舗には以下の2つの状態があります。
-
-* **営業中**
-* **準備中**
-
-`/openshop` を使用すると、店舗が**営業中**になります。
-
-`/closeshop` を使用すると、店舗が**準備中**になります。
-
-また、営業中の店舗に所属するOnDuty中のプレイヤーが0人になると、自動的に**準備中**へ切り替わります。
-
-例えば、
-
-```text
-猫カフェ
-
-Aさん - OnDuty
-Bさん - OnDuty
-
-状態：営業中
+```lua
+Config.AutoClose = {
+    Enabled = true,
+    CheckInterval = 5000
+}
 ```
 
-AさんがDutyを抜けると、
+Only an open shop is automatically closed when its on-duty employee count reaches zero. A manual close always succeeds for an authorized on-duty employee, regardless of how many other employees remain on duty. A closed shop will not reopen automatically when an employee is still on duty.
 
-```text
-Bさん - OnDuty
+## Commands
 
-状態：営業中
-```
+| Command | Description |
+| --- | --- |
+| `/shopmenu` | Open the shop management NUI |
+| `/setshopmenu` | Set or replace the shared E-key interaction location (admin/ACE) |
+| `/openshop` | Set the current job's shop to open |
+| `/closeshop` | Set the current job's shop to preparing |
 
-となります。
+The NUI includes Birdy account configuration and multiline opening/closing post editors. The previous text commands `/shopbirdy`, `/openmessage`, and `/closemessage` are no longer needed.
 
-その後、BさんもDutyを抜けると、
+## Duty recognition
 
-```text
-OnDuty中の従業員なし
+For QBCore/Qbox compatibility mode, the resource reads the current server-side `PlayerData.job.name` and `PlayerData.job.onduty` from the framework player object. It does not maintain a separate duty database and does not modify ps-multijob. Duty changes are re-evaluated through QBCore's job update event and a periodic authoritative player-data check.
 
-状態：準備中
-```
+ESX Legacy has no universal standard duty flag, so registered ESX jobs are treated as on duty.
 
-となります。
+## Birdy integration
 
-別ジョブへの変更、Dutyを抜ける、サーバーから退出するなどによってOnDuty人数が0人になった場合も、自動的に準備中へ切り替わります。
+When `Config.Birdy.Enabled` is true and the configured lb-phone resource is running, the resource calls the configured export (default `PostBirdy`) with the saved Birdy account ID and the selected post body. Newlines are retained in the text sent to the export. A Birdy posting failure is logged and does not roll back the shop state.
 
-なお、**Dutyに入っただけでは自動的に営業開始にはなりません。**
+## Blip sprite note
 
-営業開始する場合は、`/openshop` を使用してください。
+The resource passes the configured sprite ID to the native `SetBlipSprite`. Some high-numbered/DLC sprite IDs depend on the game build and compatible minimap/GFX/YTD assets. A resource rewrite cannot independently add missing GTA map sprite definitions or textures. If high-numbered sprites still render incorrectly, the client-side minimap assets must be investigated separately.
 
----
+## Version 2 redesign
 
-# コマンド
-
-| コマンド         | 説明     |
-| ------------ | ------ |
-| `/openshop`  | 営業中に変更 |
-| `/closeshop` | 準備中に変更 |
-
-※Duty（出勤）中のみ利用可能です。
-
-また、自分が現在所属しているジョブの店舗のみ変更できます。
-
-例えば、
-
-```text
-uwu
-```
-
-ジョブのプレイヤーは `uwu` の店舗を変更できますが、他のジョブの店舗を変更することはできません。
-
-### ESX
-
-ESX Legacyには標準のDutyシステムが存在しないため、すべてのジョブを出勤扱いとして処理します。
-
----
-
-# 店舗状態の同期
-
-店舗の状態は全プレイヤー間で同期されます。
-
-店舗が営業中または準備中へ変更されると、全プレイヤーの対応するBlipが更新されます。
-
-また、サーバー再起動時はすべての店舗が**準備中**の状態から開始します。
-
----
-
-# 参考URL
-
-## FiveM Blip一覧
-
-利用可能なBlip Sprite IDについては、FiveM公式のBlip一覧を参照してください。
-
-## Blip色一覧
-
-利用可能なBlip Color IDについては、Blip Colorの一覧を参照してください。
-
----
-
-# ライセンス
-
-利用・改造自由です。
-
-再配布は禁止されています。
-
-本リソースの販売、再販売、サブライセンス、商用目的での配布は禁止されています。
-
-自身のサーバーで使用する目的での改造は自由に行えます。
-
-改造版・無改造版を問わず、本リソースを自作物として主張して再配布することは禁止されています。
-
-クレジット表記は必須ではありません。
-
-著作権：
-
-**主権利者：尾崎ましろ（Masiro Ozaki）**
-**副権利者：AstoriaCity**
-
-詳細なライセンス条項については、同梱されている `LICENSE` ファイルを参照してください。
+Version 2 is a clean redesign and is not a drop-in configuration/database migration from v1.0.x. The shop job names and blip definitions can be carried over, while Birdy settings should be entered/saved once through the new UI. Existing rows in the v1 `astoria_shop_birdy` table are copied into `astoria_shop_settings` automatically with `INSERT IGNORE`; the original table is not modified or deleted.

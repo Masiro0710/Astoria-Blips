@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja" style="background: transparent !important;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astoria Shop Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background: transparent !important;">
+    <main id="app" hidden>
+        <section class="panel">
+            <header class="header">
+                <div>
+                    <div class="eyebrow">ASTORIA CITY</div>
+                    <h1 id="title">ショップ管理</h1>
+                    <p id="shop-name" class="subtitle"></p>
+                </div>
+                <button id="close-button" class="icon-button" aria-label="Close">×</button>
+            </header>
+
+            <section class="section status-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-number">01</span>
+                        <h2 id="status-heading">開閉店</h2>
+                    </div>
+                    <span id="status-label" class="status-label">準備中</span>
+                </div>
+                <div class="status-row">
+                    <div class="status-copy">
+                        <strong id="status-name">営業状態</strong>
+                        <small id="status-description">トグルを切り替えて営業状態を変更します。</small>
+                    </div>
+                    <button id="status-toggle" class="toggle" type="button" role="switch" aria-checked="false">
+                        <span class="toggle-track"><span class="toggle-knob"></span></span>
+                        <span id="toggle-text" class="toggle-text">OFF</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-number">02</span>
+                        <h2 id="birdy-heading">Birdy連携</h2>
+                    </div>
+                </div>
+                <label class="field-label" for="birdy-username" id="birdy-label">BirdyアカウントID</label>
+                <input id="birdy-username" class="text-input" type="text" maxlength="64" autocomplete="off" placeholder="account_id">
+                <p id="birdy-hint" class="hint"></p>
+            </section>
+
+            <section class="section messages-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-number">03</span>
+                        <h2 id="messages-heading">投稿内容の編集</h2>
+                    </div>
+                </div>
+                <label class="field-label" for="open-message" id="open-label">営業開始時の投稿内容</label>
+                <textarea id="open-message" class="message-input" maxlength="4000" rows="5" spellcheck="false"></textarea>
+                <label class="field-label second-label" for="close-message" id="close-label">営業終了時の投稿内容</label>
+                <textarea id="close-message" class="message-input" maxlength="4000" rows="5" spellcheck="false"></textarea>
+                <p id="message-hint" class="hint"></p>
+            </section>
+
+            <footer class="footer">
+                <span id="save-status" class="save-status"></span>
+                <div class="footer-actions">
+                    <button id="cancel-button" class="secondary-button" type="button">閉じる</button>
+                    <button id="save-button" class="primary-button" type="button">設定を保存</button>
+                </div>
+            </footer>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,18 +1,19 @@
-name "Astoria-Blips"
-author "Masiro"
-version "1.0.1"
-description "Made By Masiro"
+fx_version 'cerulean'
+game 'gta5'
+lua54 'yes'
 
-fx_version "cerulean"
-game "gta5"
+name 'Astoria-Blips'
+author 'Masiro'
+version '2.0.2'
+description 'Shop status blips and in-world shop management UI for Astoria'
 
-lua54 "yes"
+ui_page 'web/index.html'
 
 shared_scripts {
     '@qb-core/shared/locale.lua',
     'config.lua',
     'locales/*.lua',
-    'bridge.lua',
+    'bridge.lua'
 }
 
 client_scripts {
@@ -20,5 +21,16 @@ client_scripts {
 }
 
 server_scripts {
+    '@oxmysql/lib/MySQL.lua',
     'server.lua'
+}
+
+files {
+    'web/index.html',
+    'web/style.css',
+    'web/app.js'
+}
+
+dependencies {
+    'oxmysql'
 }
