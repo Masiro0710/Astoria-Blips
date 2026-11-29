@@ -132,27 +132,71 @@ local function CountOnDuty(jobName)
     return count
 end
 
+--- Posts a message to Birdy.
+---@param jobName string
+---@param postType 'open'|'close'
+---@param source number
+---@return boolean
 local function PostBirdy(jobName, postType, source)
-    if not Config.Birdy.Enabled then return false end
+    if not Config.Birdy.Enabled then
+        print('[Astoria-Blips] Birdy posting is disabled.')
+        return false
+    end
+
     local settings = GetSettings(jobName)
     local username = settings.birdyUsername
     local message = postType == 'open' and settings.openMessage or settings.closeMessage
-    if username == '' or message == '' then return false end
+
+    if not username or username == '' then
+        print(('[Astoria-Blips] Birdy post skipped for %s: username is empty.'):format(jobName))
+        return false
+    end
+
+    if not message or message == '' then
+        print(('[Astoria-Blips] Birdy post skipped for %s: message is empty.'):format(jobName))
+        return false
+    end
 
     local resource = Config.Birdy.Resource
+
     if GetResourceState(resource) ~= 'started' then
-        print(('[Astoria-Blips] Birdy post skipped: %s is not started.'):format(resource))
+        print(('[Astoria-Blips] Birdy post failed: %s is not started.'):format(resource))
         return false
     end
 
-    local success, result = pcall(function()
-        return exports[resource][Config.Birdy.Export](username, message, nil, nil, nil, source)
+    local callOk, postSuccess, postId = pcall(function()
+        return exports['lb-phone']:PostBirdy(
+            username,
+            message,
+            nil,
+            nil,
+            nil,
+            source
+        )
     end)
-    if not success then
-        print(('[Astoria-Blips] Birdy post failed for %s: %s'):format(jobName, tostring(result)))
+
+    if not callOk then
+        print(('[Astoria-Blips] Birdy export error for %s: %s'):format(
+            jobName,
+            tostring(postSuccess)
+        ))
         return false
     end
-    return result ~= false
+
+    if postSuccess ~= true then
+        print(('[Astoria-Blips] Birdy post was rejected for %s. Result: %s'):format(
+            jobName,
+            tostring(postSuccess)
+        ))
+        return false
+    end
+
+    print(('[Astoria-Blips] Birdy post succeeded for %s. Post ID: %s'):format(
+        jobName,
+        tostring(postId)
+    ))
+
+    return true
 end
 
 local function SetShopState(source, isOpen)
